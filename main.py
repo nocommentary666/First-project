@@ -3,13 +3,17 @@ import sys
 import random
 
 def ball_animation():
-    global ball_speed_x, ball_speed_y
+    global ball_speed_x, ball_speed_y, player_score, opponent_score
     ball.x += ball_speed_x
     ball.y += ball_speed_y
 
     if ball.top <= 0 or ball.bottom >= screen_height:
         ball_speed_y *= -1
-    if ball.left <= 0 or ball.right >= screen_width:
+    if ball.left <= 0:
+        player_score+=1 
+        ball_restart()
+    if ball.right >= screen_width:
+        opponent_score+=1
         ball_restart()
 
     if ball.colliderect(player) or ball.colliderect(opponent):
@@ -97,9 +101,9 @@ while True:
 
 
     player_text = game_font.render(f"{player_score}", False, light_grey)
-    screen.blit(player_text, (405, 280))
+    screen.blit(player_text, (415, 280))
     opponent_text = game_font.render(f"{opponent_score}", False, light_grey)
-    screen.blit(opponent_text, (380, 280))
+    screen.blit(opponent_text, (370, 280))
     # updating window
     pygame.display.flip()
     clock.tick(60)
